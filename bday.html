@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Sunny</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <!-- Google Font (Calligraphy style) -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/apricot-2" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Codystar&display=swap" rel="stylesheet">
+  <style>
+    html,
+    body {
+      height: 100%;
+    }
+    
+    body {
+      background-color: rgb(175, 175, 15);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #dbeafe, #eff6ff, #e0f2fe);
+      font-family: 'Poppins', sans-serif;
+      overflow: auto;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    /* container uses Bootstrap responsive widths; card becomes narrower on small screens */
+    .card-box {
+      background: #ffffff;
+      border-radius: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      padding: clamp(1.25rem, 2.5vw, 2.5rem) clamp(1rem, 4vw, 2rem) clamp(1.5rem, 4.5vw, 3rem);
+      max-width: 760px;
+      width: 100%;
+      transition: all 0.2s ease;
+      border: 3px solid var(--blue-600);
+      position: relative;
+    }
+
+    /* responsive calligraphy heading */
+    .card-box h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: normal;
+      color: var(--blue-600);
+      margin-bottom: .25rem;
+    }
+
+    .lead {
+      font-size: clamp(.95rem, 2.4vw, 1.05rem)
+    }
+
+    .hidden-message {
+      display: none;
+      margin-top: 1.25rem;
+      background: #ffffd8;
+      padding: clamp(.9rem, 2.2vw, 1.6rem);
+      border-radius: 0.75rem;
+      border: 2px dashed var(--blue-600);
+    }
+
+    .hidden-message h2 {
+      color: #000000;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      font-weight: normal;
+      margin-bottom: .4rem;
+    }
+
+    .hidden-message p {
+      font-size: clamp(.95rem, 2.4vw, 1.05rem);
+      line-height: 1.5
+    }
+
+    .btn-custom {
+      padding: .65rem 1rem;
+      font-size: clamp(.95rem, 2.2vw, 1.1rem);
+      border-radius: 999px;
+      transition: transform .15s ease;
+      background: linear-gradient(45deg, var(--blue-600), var(--blue-500));
+      border: none;
+      color: #a30b0b;
+      font-family: 'Poppins', sans-serif;
+      min-width: 220px;
+    }
+
+    .btn-custom:active {
+      transform: scale(.98)
+    }
+
+    .confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .music-control {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--blue-600);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      padding: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .watermark {
+      position: absolute;
+      bottom: 10px;
+      right: 14px;
+      font-size: 0.85rem;
+      color: rgba(0, 0, 0, 0.28);
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+    }
+
+    /* small-screen tweaks */
+    @media (max-width:575.98px) {
+      .btn-custom {
+        min-width: 100%;
+      }
+
+      .hidden-message {
+        padding: 1rem
+      }
+
+      .music-control {
+        top: 10px;
+        right: 10px;
+        width: 40px;
+        height: 40px
+      }
+    }
+
+    /* make confetti canvas crisp on mobile */
+    canvas.confetti {
+      width: 100% !important;
+      height: 100% !important
+    }
+    
+  </style>
+</head>
+  
+<body style="background-color: yellow;">
+  <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js" type="module"></script>
+  <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js" type="module"></script>
+  <dotlottie-wc src="https://lottie.host/7d200be0-80ce-43e8-8e73-ae74569d9e40/t1nErcIV6f.lottie"
+    style="width: 450px;height: 450px;" speed="1" autoplay loop></dotlottie-wc>
+  <div class="container">
+    <canvas class="confetti" id="confetti-canvas"></canvas>
+
+    <div class="card-box text-center animate__animated animate__zoomIn mx-auto">
+      <h1 class="mb-4" style="  font-family: 'Codystar', sans-serif;
+  font-weight: 800;
+  font-style: normal; color: #122ae3; font-size: 2.7rem;">🎉 Happy Birthday Sunny 🎉</h1>
+      <p class="lead mb-3 text-secondary">Tap below to open your special wish ✨</p>
+
+      <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+        <button id="open-btn" class="btn btn-custom shadow">Open Surprise</button>
+      </div>
+
+      <div id="message" class="hidden-message animate__animated animate__fadeInUp mt-3">
+
+      
+        <dotlottie-wc src="https://lottie.host/6b177415-0106-4c49-85ef-829c9c84ff2b/InycQ2XSEh.lottie"
+          style="width: 300px;height: 150px; margin-left: 170px;" speed="1" autoplay loop></dotlottie-wc>
+        <p class="fs-5 text-dark">
+          You're the best brother ever (even though you live a thousand miles away from me).
+          I miss you so much but I am rooting for you to break-through from hard part and get to the best parts of your
+          life soon.
+          I wish I got to send you a cool gift but here I am making a website to make it special LOL!
+          Have lots of fun, stay awesome, and be safe. <span style="color:var(--blue-600)">💙</span>
+        </p>
+        <!-- Confetti button (responsive) -->
+        <div class="d-grid mt-2">
+          <button id="confetti-btn" class="btn btn-outline-primary">🎊 Blast Confetti</button>
+        </div>
+      </div>
+
+      <div class="watermark">VK</div>
+
+      <!-- music control placed inside card for easier access on mobile -->
+      <button id="music-toggle" class="music-control" aria-label="Toggle music">🔈</button>
+    </div>
+  </div>
+  <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js" type="module"></script>
+
+  <dotlottie-wc src="https://lottie.host/7d200be0-80ce-43e8-8e73-ae74569d9e40/t1nErcIV6f.lottie"
+    style="width: 450px; height: 450px; transform: scaleX(-1);" speed="1" autoplay loop>
+  </dotlottie-wc>
+
+  <!-- Background music with custom mp3 -->
+  <audio id="birthday-music" loop>
+    <source src="final.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Bootstrap & Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+  <script>
+    // ensure confetti canvas fills screen (helps on mobile devices)
+    const confCanvas = document.getElementById('confetti-canvas');
+    function resizeCanvas() {
+      confCanvas.width = window.innerWidth * devicePixelRatio;
+      confCanvas.height = window.innerHeight * devicePixelRatio;
+      confCanvas.style.width = window.innerWidth + 'px';
+      confCanvas.style.height = window.innerHeight + 'px';
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const btn = document.getElementById('open-btn');
+    const message = document.getElementById('message');
+    const music = document.getElementById('birthday-music');
+    const musicToggle = document.getElementById('music-toggle');
+    const confettiBtn = document.getElementById('confetti-btn');
+    let isPlaying = false;
+
+    btn.addEventListener('click', () => {
+      message.style.display = 'block';
+      launchConfetti();
+      btn.style.display = 'none';
+      // try to play music only after user interaction to satisfy autoplay rules
+      music.play().catch(() => { });
+      isPlaying = true;
+      musicToggle.textContent = '🔊';
+    });
+
+    function launchConfetti(duration = 3500) {
+      const end = Date.now() + duration;
+      (function frame() {
+        confetti({ particleCount: 6, angle: 60, spread: 60, origin: { x: 0 } });
+        confetti({ particleCount: 6, angle: 120, spread: 60, origin: { x: 1 } });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
+    }
+
+    function blastConfetti() {
+      confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+    }
+
+    confettiBtn.addEventListener('click', blastConfetti);
+
+    musicToggle.addEventListener('click', () => {
+      if (isPlaying) { music.pause(); musicToggle.textContent = '🔈'; }
+      else { music.play().catch(() => { }); musicToggle.textContent = '🔊'; }
+      isPlaying = !isPlaying;
+    });
+
+    // improve tap targets on mobile: make entire card clickable to open if desired
+    // (uncomment next lines if you want this behavior)
+    // document.querySelector('.card-box').addEventListener('click', (e)=>{ if(e.target.id!=='open-btn' && !message.style.display) btn.click(); });
+  </script>
+</body>
+
+</html>
